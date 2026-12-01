@@ -255,6 +255,10 @@ const corps = read('src', 'corps.html');
 const POLICES = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">';
 const interieur = `${sprite}\n${corps}\n<script id="nar-data" type="application/json">${json}</script>\n<script>\n${js}\n</script>`;
 
+// Portail SAR Bordeaux : bouton de retour au portail et bouton « Mettre à jour » (compare à docs/version.json).
+const pubVersion = createHash('sha1').update(interieur).digest('hex').slice(0, 8);
+const pubDate = new Date().toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' });
+const portail = read('src', 'portail.html').replaceAll('__PUB_VERSION__', pubVersion).replaceAll('__PUB_DATE__', pubDate);
 mkdirSync(join(ROOT, 'docs'), { recursive: true });
 const page = `<!doctype html>
 <html lang="fr">
@@ -282,6 +286,7 @@ ${css}
 </head>
 <body>
 ${interieur}
+${portail}
 </body>
 </html>
 `;
@@ -314,6 +319,7 @@ writeFileSync(
   ),
 );
 writeFileSync(join(ROOT, 'docs', '.nojekyll'), '');
+writeFileSync(join(ROOT, 'docs', 'version.json'), JSON.stringify({ v: pubVersion, date: pubDate }));
 
 if (process.argv.includes('--artifact')) {
   mkdirSync(join(ROOT, 'dist'), { recursive: true });

@@ -1,6 +1,6 @@
 // Service worker : rend l'application consultable hors-ligne après la première visite.
 // La version est remplacée à chaque génération (empreinte du contenu).
-const VERSION = 'nar-cb742097b9';
+const VERSION = 'nar-9edcb12c97';
 const SOCLE = ['./', 'index.html', 'manifest.webmanifest', 'icone.svg'];
 
 self.addEventListener('install', (e) => {

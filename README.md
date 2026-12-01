@@ -1,5 +1,8 @@
 # Protocoles NAR
 
+> Hébergée dans l'organisation SAR-Bordeaux et accessible depuis le portail https://sar-bordeaux.github.io/ (adresse : https://sar-bordeaux.github.io/protocoles-nar/). Responsable du contenu : Grégoire Cane.
+> `src/portail.html` ajoute le bouton de retour au portail et le bouton « Mettre à jour » (comparaison avec `docs/version.json`, régénéré à chaque `npm run build`).
+
 Application web des protocoles médicaux de l’unité de neuro-anesthésie-réanimation (S.A.R. Pellegrin, version 4.1, janvier 2026).
 
 Le livret PDF de 103 pages est découpé en **49 fiches** (31 en réanimation, 18 en anesthésie), chacune organisée en rubriques dépliables.
